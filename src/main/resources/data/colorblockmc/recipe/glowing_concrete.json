@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:glowstone_dust",
+    "X": "colorblockmc:concrete"
+  },
+  "result": {
+    "id": "colorblockmc:glowing_concrete"
+  }
+}

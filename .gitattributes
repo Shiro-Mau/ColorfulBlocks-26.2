@@ -1,0 +1,19 @@
+# Keep line endings stable across platforms.
+# Windows batch files must keep CRLF or cmd.exe can misparse them; source and docs go LF.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+# gradlew is the POSIX wrapper and has no extension, so it needs an explicit rule:
+# with CRLF it fails to run on Linux and macOS.
+gradlew text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.properties text eol=lf
+*.py text eol=lf
+
+# Binary assets: never touch them.
+*.png binary
+*.jar binary

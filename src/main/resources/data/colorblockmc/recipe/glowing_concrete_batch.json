@@ -1,0 +1,19 @@
+{
+  "type": "colorblockmc:crafting_shapeless_durability_aware",
+  "category": "misc",
+  "ingredients": [
+    "colorblockmc:paint_bucket",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete",
+    "colorblockmc:glowing_concrete"
+  ],
+  "result": {
+    "id": "colorblockmc:glowing_concrete",
+    "count": 8
+  }
+}

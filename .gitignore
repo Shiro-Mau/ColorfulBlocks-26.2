@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+
+# Local dependency jars and local build outputs.
+# libs/ is where the third-party Litematica/malilib jars and the built mod jar end up; the README
+# documents that these are supplied by whoever builds the project, not tracked.
+libs/
+*.class
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Minecraft
+run/
+
+# Logs
+*.log
+
+# Environment
+.env
+*.local
+
+# System files
+*.swp
+*.swo
+*~

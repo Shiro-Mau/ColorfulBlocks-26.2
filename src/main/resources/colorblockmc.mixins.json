@@ -1,0 +1,19 @@
+{
+  "required": false,
+  "package": "pageqwq.colorbmc.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MapItemMixin",
+    "MapItemSavedDataMixin",
+    "ItemStackSplitMixin",
+    "InventoryFindSlotMixin"
+  ],
+  "client": [
+    "TooltipRendererMixin",
+    "MapInstanceMixin",
+    "MapTextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

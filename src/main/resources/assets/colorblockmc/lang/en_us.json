@@ -1,0 +1,23 @@
+{
+  "block.colorblockmc.concrete": "Stained Concrete",
+  "block.colorblockmc.glowing_concrete": "Glowing Stained Concrete",
+  "item.colorblockmc.paint_bucket": "Paint Bucket",
+  "item.colorblockmc.clean_agent": "Clean Agent",
+  "item_group.colorblockmc.tab": "Colorful Blocks",
+  "commands.colorblockmc.givec.success": "Gave %1$s × %2$s (%3$s)",
+  "commands.colorblockmc.givec.invalid_color": "Invalid hex color: %s (expected #RRGGBB)",
+  "gui.colorblockmc.red": "Red",
+  "gui.colorblockmc.green": "Green",
+  "gui.colorblockmc.blue": "Blue",
+  "gui.colorblockmc.hue": "Hue",
+  "gui.colorblockmc.saturation": "Saturation",
+  "gui.colorblockmc.brightness": "Brightness",
+  "colorblockmc.pack_title": "Stained Blocks Implementation Pack",
+  "colorblockmc.pack_description": "Dynamically generated textures for Colorful Blocks",
+  "config.jade.plugin_colorblockmc.rgb_block_info": "RGB Block Info",
+  "config.jade.plugin_colorblockmc.rgb_block_icon": "RGB Block Icon",
+  "key.colorblockmc.open_color_screen": "Open Color Screen",
+  "key.categories.colorblockmc": "Colorful Blocks",
+  "gui.colorblockmc.useRGB": "Switch to RGB Mode",
+  "gui.colorblockmc.useHSB": "Switch to HSB Mode"
+}

@@ -1,0 +1,115 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url = 'https://maven.aliyun.com/repository/public' }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        maven {
+            name = 'Gradle Plugin Portal'
+            url = 'https://plugins.gradle.org/m2/'
+        }
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:1.17-SNAPSHOT"
+    }
+}
+
+apply plugin: 'net.fabricmc.fabric-loom'
+apply plugin: 'java'
+
+// Auto-increment patch version on each build
+def autoIncrementVersion() {
+    def propsFile = file('gradle.properties')
+    def props = new Properties()
+    props.load(propsFile.newReader())
+    def oldVersion = props.getProperty('mod_version')
+    def parts = oldVersion.split('\\.').collect { it.toInteger() }
+    // Increment patch, carry into minor at 10
+    parts[2] = parts[2] + 1
+    if (parts[2] >= 10) {
+        parts[2] = 0
+        parts[1] = parts[1] + 1
+    }
+    def newVersion = parts.join('.')
+    props.setProperty('mod_version', newVersion)
+    props.store(propsFile.newWriter(), null)
+    return newVersion
+}
+
+def isBuild = gradle.startParameter.taskNames.any {
+    it in ['build', 'jar', 'assemble']
+} || gradle.startParameter.taskNames.any { it.startsWith('build') }
+def currentModVersion = isBuild ? autoIncrementVersion() : project.mod_version
+// Mod version first, target MC second, no build timestamp: two builds of the same version now produce the
+// same file name, so "which jar is in mods/" is answerable by name alone. Any older jar that still has the
+// date in its name is therefore unambiguously stale.
+version = "${currentModVersion}+mc${minecraft_version}"
+group = project.maven_group
+// Plain, lowercase, no spaces: the file name has to survive being copied between machines, referenced from
+// a .bat, and pasted into a chat without quoting.
+base.archivesName = project.archives_base_name
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        colorblockmc {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    accessWidenerPath = file("src/main/resources/colorblockmc.accesswidener")
+}
+
+repositories {
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    maven { url = 'https://maven.aliyun.com/repository/central' }
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    // Local mod jars for optional (soft-dependency) compilation against Litematica/malilib.
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "maven.modrinth:jade:26.1.8+fabric"
+
+    // Soft dependency on Litematica for the material-list color integration.
+    // compileOnly (not modImplementation) => on the compile classpath but NOT bundled, so ColorBlocks
+    // still loads fine without Litematica. The mixin config is "required: false" for the same reason.
+    // Mod-to-mod references don't need Loom remapping (Litematica/malilib keep their own official
+    // mapping names), and Minecraft types come from Loom's mapped classpath.
+    compileOnly files('libs/litematica-26.2-0.28.8.jar', 'libs/malilib-26.2-0.29.6.jar')
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}

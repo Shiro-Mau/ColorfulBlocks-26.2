@@ -1,0 +1,13 @@
+{
+  "type": "colorblockmc:crafting_shapeless_no_return",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:water_bucket",
+    "minecraft:red_dye",
+    "minecraft:green_dye",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "colorblockmc:paint_bucket"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "colorblockmc:crafting_shapeless_durability_aware",
+  "category": "misc",
+  "ingredients": [
+    "colorblockmc:paint_bucket",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete",
+    "colorblockmc:concrete"
+  ],
+  "result": {
+    "id": "colorblockmc:concrete",
+    "count": 8
+  }
+}

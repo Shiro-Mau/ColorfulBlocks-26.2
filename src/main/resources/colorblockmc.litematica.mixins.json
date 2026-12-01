@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "package": "pageqwq.colorbmc.mixin.litematica",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "LitematicaMaterialListMixin",
+    "LitematicaBlockTintMixin",
+    "LitematicaBuildItemColorMixin",
+    "MalilibItemCompareMixin",
+    "EasyPlaceUseItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

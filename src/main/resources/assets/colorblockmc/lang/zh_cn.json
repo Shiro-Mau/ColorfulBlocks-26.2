@@ -1,0 +1,21 @@
+{
+  "block.colorblockmc.concrete": "染色混凝土",
+  "block.colorblockmc.glowing_concrete": "发光染色混凝土",
+  "item.colorblockmc.paint_bucket": "染色桶",
+  "item.colorblockmc.clean_agent": "清洁剂",
+  "item_group.colorblockmc.tab": "给你点颜色瞧瞧",
+  "commands.colorblockmc.givec.success": "已给予 %1$s 个 %2$s（%3$s）",
+  "commands.colorblockmc.givec.invalid_color": "无效的颜色代码：%s（应为 #RRGGBB）",
+  "gui.colorblockmc.red": "红色值",
+  "gui.colorblockmc.green": "绿色值",
+  "gui.colorblockmc.blue": "蓝色值",
+  "gui.colorblockmc.hue": "色调",
+  "gui.colorblockmc.saturation": "饱和度",
+  "gui.colorblockmc.brightness": "亮度",
+  "colorblockmc.pack_title": "染色方块实现材质包",
+  "colorblockmc.pack_description": "彩色方块的动态生成纹理包",
+  "config.jade.plugin_colorblockmc.rgb_block_info": "RGB 方块信息",
+  "config.jade.plugin_colorblockmc.rgb_block_icon": "RGB 方块图标",
+  "gui.colorblockmc.useRGB": "切换到 RGB 模式",
+  "gui.colorblockmc.useHSB": "切换到 HSB 模式"
+}

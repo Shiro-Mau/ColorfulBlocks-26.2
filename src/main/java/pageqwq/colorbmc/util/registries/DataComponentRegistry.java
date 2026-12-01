@@ -1,0 +1,42 @@
+package pageqwq.colorbmc.util.registries;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import pageqwq.colorbmc.RGBBlocks;
+
+public class DataComponentRegistry {
+    public static final DataComponentType<Integer> COLOR = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RGBBlocks.MOD_ID, "color"),
+        DataComponentType.<Integer>builder()
+            .persistent(Codec.INT)
+            .networkSynchronized(ByteBufCodecs.INT)
+            .build()
+    );
+
+    public static final DataComponentType<Boolean> RGB_SELECTED = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RGBBlocks.MOD_ID, "rgb_selected"),
+        DataComponentType.<Boolean>builder()
+            .persistent(Codec.BOOL)
+            .networkSynchronized(ByteBufCodecs.BOOL)
+            .build()
+    );
+
+    public static final int PAINT_MAX_USES = 500;
+
+    public static final DataComponentType<Integer> PAINT_DURABILITY = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RGBBlocks.MOD_ID, "paint_durability"),
+        DataComponentType.<Integer>builder()
+            .persistent(Codec.INT)
+            .networkSynchronized(ByteBufCodecs.INT)
+            .build()
+    );
+
+    public static void register() {}
+}
